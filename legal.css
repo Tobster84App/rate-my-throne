@@ -35,3 +35,7 @@ nav.back { margin-top: 32px; display: flex; gap: 18px; flex-wrap: wrap; font-wei
 @media (max-width: 760px) { .toc-bar { display: none; } .toc-btn { display: flex; } }
 @media (prefers-color-scheme: dark) { .toc a.on { background: var(--gold); color: var(--royal); } }
 main h2 { scroll-margin-top: 70px; }
+
+/* Firmenlogo im Impressum */
+.company-logo { display: block; margin-top: 22px; }
+.company-logo img { display: block; width: 220px; max-width: 100%; height: auto; }

@@ -3,7 +3,7 @@
 Stand: 07.11.2026 · Version 0.17
 
 ## ⚠️ Vor dem offiziellen Start (Pflicht)
-- [x] Impressum: Name, Anschrift, E-Mail eingetragen (30.10.2026)
+- [x] Impressum: Name, Anschrift, E-Mail eingetragen (30.10.2026); Firmenname KernDigit (Inhaber Tobias Kern) mit Logo ergänzt (20.11.2026)
 - [ ] Datenschutzerklärung: Verantwortlicher und Dienstleister eingetragen; GitHub (DPF + Standardvertragsklauseln) und Supabase erledigt; offen nur noch Brevo
 - [ ] Rechtstexte von Fachleuten prüfen lassen (Entwurf ist keine Rechtsberatung)
 - [ ] Cookie-Einwilligung erst nötig, sobald Werbung oder cookie-basierte Statistik eingebaut wird (derzeit nur technisch notwendige Speicherung; Seitenaufrufe werden ohne Cookies gezählt)
