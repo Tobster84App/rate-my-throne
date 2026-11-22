@@ -3,7 +3,7 @@
 Stand: 07.11.2026 · Version 0.17
 
 ## ⚠️ Vor dem offiziellen Start (Pflicht)
-- [x] Impressum: Name, Anschrift, E-Mail eingetragen (30.10.2026); Firmenname KernDigit (Inhaber Tobias Kern) mit Logo ergänzt (20.11.2026)
+- [x] Impressum: Name, Anschrift, E-Mail eingetragen (30.10.2026); Firmenname KernDigit (Inhaber Tobias Kern) mit Logo ergänzt (20.11.2026); als Verantwortlicher auch in der Datenschutzerklärung
 - [ ] Datenschutzerklärung: Verantwortlicher und Dienstleister eingetragen; GitHub (DPF + Standardvertragsklauseln) und Supabase erledigt; offen nur noch Brevo
 - [ ] Rechtstexte von Fachleuten prüfen lassen (Entwurf ist keine Rechtsberatung)
 - [ ] Cookie-Einwilligung erst nötig, sobald Werbung oder cookie-basierte Statistik eingebaut wird (derzeit nur technisch notwendige Speicherung; Seitenaufrufe werden ohne Cookies gezählt)
@@ -65,7 +65,7 @@ Stand: 07.11.2026 · Version 0.17
 3. Weitere Orte bei Bedarf in tools/staedte.py ergänzen
 4. Vor Werbung prüfen: GitHub Pages ist nicht für überwiegend kommerzielle Seiten gedacht – ggf. Hoster wechseln
 5. Werbung (z. B. Google AdSense) – erst mit eigener Domain und Rechtstexten, dann Cookie-Einwilligung nötig
-6. Geld: Ziel kleiner Nebenverdienst; Stufenplan (jetzt werbefrei → ab ca. 10–20 Tsd. Seitenaufrufen/Monat eigene Sponsoren ohne Tracking auf Städte-Seiten → ggf. Banner mit Einwilligung nur auf Städte-Seiten). Vorher Gewerbe-Frage klären. Kein Spenden-Link vorerst. Konkrete Planung beginnt, wenn die Reichweite erreicht ist
+6. Geld: Ziel kleiner Nebenverdienst; Stufenplan (jetzt werbefrei → ab ca. 10–20 Tsd. Seitenaufrufen/Monat eigene Sponsoren ohne Tracking auf Städte-Seiten → ggf. Banner mit Einwilligung nur auf Städte-Seiten). Gewerbe KernDigit angemeldet ab 24.11.2026. Kein Spenden-Link vorerst. Konkrete Planung beginnt, wenn die Reichweite erreicht ist
 
 ## Toiletten-Daten (seit 29.10.2026)
 - OSM-Toiletten liegen in unserer Datenbank (Tabelle osm_toilets), die App fragt Overpass nicht mehr direkt
