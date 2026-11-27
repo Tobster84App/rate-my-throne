@@ -1392,8 +1392,16 @@ async function autoLocate() {
 }
 
 refreshUser(); handleEmailLink();
-// Seitenaufruf zählen (nur eine Zahl pro Tag, nichts über die Person); bekannte Roboter nicht mitzählen
-if (!navigator.webdriver && !/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent)) db.rpc("count_view", { p: "map" }).then(() => {}, () => {});
+// Seitenaufruf zählen (nur eine Zahl pro Tag, nichts über die Person). Erst wenn jemand die Karte wirklich bedient
+// (tippen, klicken, ziehen, zoomen, Taste) – Roboter, die nur JavaScript ausführen, tun das praktisch nie (seit 27.11.2026).
+if (!navigator.webdriver && !/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent)) {
+  const evs = ["pointerdown", "keydown", "wheel", "touchstart"];
+  const countOnce = () => {
+    evs.forEach(e => removeEventListener(e, countOnce, true));
+    db.rpc("count_view", { p: "map" }).then(() => {}, () => {});
+  };
+  evs.forEach(e => addEventListener(e, countOnce, { capture: true, passive: true }));
+}
 // Von der Startseite „Ort suchen“: Suchfenster gleich öffnen
 if (new URLSearchParams(location.search).has("suche")) { history.replaceState(null, "", location.pathname); document.getElementById("btnSearch").click(); }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
