@@ -1036,7 +1036,7 @@ document.getElementById("btnUser").onclick = () => {
 
 // ===== Teilen: Link auf genau diese Toilette (Handy: Teilen-Menü des Systems, sonst WhatsApp oder Link kopieren) =====
 async function shareToilet(tl) {
-  const url = `https://www.rate-my-throne.com/karte.html?${LANG === "en" ? "lang=en&" : ""}toilette=${encodeURIComponent(tl.id)}`;
+  const url = `https://www.rate-my-throne.com/karte.html?toilette=${encodeURIComponent(tl.id)}${LANG === "en" ? "#lang=en" : ""}`;
   const a = avg(tl.id);
   const text = a != null ? t("share.textRated", { name: tl.name, s: fmtNum(a, 1) }) : t("share.text", { name: tl.name });
   if (navigator.share) {

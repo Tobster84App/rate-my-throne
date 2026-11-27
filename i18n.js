@@ -409,7 +409,8 @@ const I18N = {
 
 const LANG = (() => {
   try {
-    const q = new URLSearchParams(location.search).get("lang");
+    // Sprache aus ?lang=… oder aus #lang=… (Karten-Links nutzen #, damit Google keine eigene englische Kartenadresse sieht)
+    const q = new URLSearchParams(location.search).get("lang") || new URLSearchParams(location.hash.slice(1)).get("lang");
     if (q && I18N[q]) { localStorage.setItem("rmt-lang", q); return q; }
     const saved = localStorage.getItem("rmt-lang");
     if (saved && I18N[saved]) return saved;

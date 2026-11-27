@@ -244,7 +244,7 @@ TX = {
     i_h1="Öffentliche Toiletten nach Stadt", i_lead="Wähle eine Stadt – oder öffne direkt die <a href=\"../karte.html\">Karte</a>, sie funktioniert überall.",
     src="Toilettendaten: © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap-Mitwirkende</a> (ODbL), ergänzt und bewertet von der Rate-My-Throne-Community. Angaben ohne Gewähr, Stand {d}.",
     nav=[("../", "Startseite"), ("../karte.html", "Karte"), ("./", "Alle Städte"), ("../impressum.html", "Impressum"), ("../datenschutz.html", "Datenschutz")],
-    q="", locale="de_DE", other="EN", other_label="English version"),
+    q="", hash="", locale="de_DE", other="EN", other_label="English version"),
  "en": dict(
     title="Public toilets in {c} – map & reviews | Rate My Throne",
     desc="{n} public toilets in {c}: {free} free, {wc} wheelchair accessible, {ch} with baby changing. With opening hours, reviews and a map.",
@@ -265,7 +265,7 @@ TX = {
     i_h1="Public toilets by city", i_lead="Pick a city – or go straight to the <a href=\"../karte.html?lang=en\">map</a>, it works everywhere.",
     src="Toilet data: © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap contributors</a> (ODbL), added to and rated by the Rate My Throne community. No guarantee of accuracy, as of {d}.",
     nav=[("../?lang=en", "Home"), ("../karte.html?lang=en", "Map"), ("./", "All cities"), ("../impressum.html?lang=en", "Legal notice"), ("../datenschutz.html?lang=en", "Privacy policy")],
-    q="lang=en&amp;", locale="en_GB", other="DE", other_label="Deutsche Version"),
+    q="lang=en&amp;", hash="#lang=en", locale="en_GB", other="DE", other_label="Deutsche Version"),
 }
 
 
@@ -415,7 +415,7 @@ def city_page(c, rows, others, stand, lang):
     ch = sum(1 for r in rows if r.get("changing_table") == "yes")
     rated = sum(1 for r in rows if r.get("n"))
     v = dict(c=E(name), n=n, free=free, wc=wc, ch=ch, km=c["km"])
-    map_url = f"../karte.html?{t['q']}lat={c['lat']}&amp;lon={c['lon']}"
+    map_url = f"../karte.html?lat={c['lat']}&amp;lon={c['lon']}{t['hash']}"
     alt = {l: page_url(c, l) for l in DIRS}
     ld = [breadcrumb(lang, name, alt[lang]),
           {"@context": "https://schema.org", "@type": "ItemList", "name": t["h1"].format(**{**v, "c": name}), "numberOfItems": n,
@@ -444,7 +444,7 @@ def city_page(c, rows, others, stand, lang):
         stars = f' · ★ {num(r["avg"], lang)} ({r["n"]} {t["rev1"] if r["n"] == 1 else t["revn"]})' if r.get("n") else ""
         where = (E(r["street"]) + " · " if r.get("street") else "") + t["km"].format(d=num(round(r["km"], 1), lang)) + stars
         p.append(f"""    <li><h3>{E(label(r, lang))}</h3><p class="where">{where}</p><div class="chips">{chips(r, lang)}</div>
-      <a class="go" rel="nofollow" href="../karte.html?{t["q"]}toilette={urllib.parse.quote(r['id'])}">{t["go"]}</a></li>\n""")
+      <a class="go" rel="nofollow" href="../karte.html?toilette={urllib.parse.quote(r['id'])}{t["hash"]}">{t["go"]}</a></li>\n""")
     p.append("  </ol>\n")
     if n > shown:
         p.append(f'  <p class="muted">{t["more"].format(k=shown, n=n, map=map_url)}</p>\n')
