@@ -4,7 +4,7 @@ Stand: 07.11.2026 · Version 0.17
 
 ## ⚠️ Vor dem offiziellen Start (Pflicht)
 - [x] Impressum: Name, Anschrift, E-Mail eingetragen (30.10.2026); Firmenname KernDigit (Inhaber Tobias Kern) mit Logo ergänzt (20.11.2026); als Verantwortlicher auch in der Datenschutzerklärung
-- [ ] Datenschutzerklärung: Verantwortlicher und Dienstleister eingetragen; GitHub (DPF + Standardvertragsklauseln) und Supabase erledigt; Instagram-Profil (Abschnitt 8) ergänzt (23.11.2026); offen nur noch Brevo
+- [ ] Datenschutzerklärung: Verantwortlicher und Dienstleister eingetragen; GitHub (DPF + Standardvertragsklauseln) und Supabase erledigt; Instagram (23.11.) und YouTube (28.11.2026) in Abschnitt 8 ergänzt; offen nur noch Brevo
 - [ ] Rechtstexte von Fachleuten prüfen lassen (Entwurf ist keine Rechtsberatung)
 - [ ] Cookie-Einwilligung erst nötig, sobald Werbung oder cookie-basierte Statistik eingebaut wird (derzeit nur technisch notwendige Speicherung; Seitenaufrufe werden ohne Cookies gezählt)
 - [x] Eigene Domain www.rate-my-throne.com: DNS (All-Inkl), GitHub Pages mit HTTPS, Supabase-URLs (30.10.2026)
