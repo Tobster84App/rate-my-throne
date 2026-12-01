@@ -92,6 +92,27 @@ nav .lang:hover { color: #fff; border-color: #fff; }
   .crown-bg { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .mapprev svg { transition: none; } }
+/* Klodwig schaut über die Kartenvorschau */
+.mapprev { overflow: visible; margin-top: 34px; } .mapprev svg { border-radius: 20px; }
+.mapprev .peek { position: absolute; right: -4px; top: -52px; width: 92px; height: auto; transform: rotate(6deg); pointer-events: none; z-index: 1; }
+@media (min-width: 900px) { .mapprev { margin-top: 0; } .mapprev .peek { width: 128px; top: -70px; right: -10px; } }
+/* Abschnitt Klodwig */
+.kl { padding-top: 64px; }
+.kl-card { position: relative; display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 14px;
+  background: linear-gradient(135deg, var(--royal-2), var(--royal)); color: #fff; border-radius: 24px; padding: 0 22px 26px; box-shadow: var(--shadow); }
+.kl-card img { width: 180px; height: auto; margin-top: -56px; }
+.kl-card .eyebrow { color: var(--gold); }
+.kl-card h2 { color: #fff; margin: 4px 0 8px; }
+.kl-card p { margin: 0 auto; color: rgba(255,255,255,.85); max-width: 52ch; }
+.kl-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.kl-links a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 800; border-radius: 14px; padding: 13px 18px; }
+.kl-links .yt { background: var(--gold); color: var(--royal); } .kl-links .yt:hover { background: var(--gold-soft); }
+.kl-links .ig { border: 2px solid rgba(255,255,255,.4); color: #fff; } .kl-links .ig:hover { border-color: #fff; }
+@media (min-width: 760px) {
+  .kl { padding-top: 24px; }
+  .kl-card { grid-template-columns: 240px 1fr; justify-items: start; text-align: left; padding: 28px 40px; gap: 32px; align-items: center; }
+  .kl-card img { width: 240px; margin-top: 0; } .kl-card p { margin: 0; } .kl-links { justify-content: flex-start; }
+}
 /* Leiste „Karte öffnen“, sobald die Kartenvorschau aus dem Bild gescrollt ist */
 .mapbar { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 60; transform: translate(-50%, 140%);
   width: min(420px, calc(100% - 24px)); display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
@@ -284,6 +305,7 @@ footer a { color: var(--muted); }
           <g fill="#fff"><circle cx="80" cy="75" r="6"/><circle cx="205" cy="62" r="6"/><circle cx="330" cy="120" r="6"/><circle cx="250" cy="30" r="6"/><circle cx="160" cy="145" r="6"/></g>
           <circle cx="200" cy="140" r="26" fill="#3b82f6" opacity=".15"/><circle cx="200" cy="140" r="9" fill="#3b82f6" stroke="#fff" stroke-width="4"/>
         </svg>
+        <img class="peek" src="icons/klodwig-wink.svg" width="512" height="400" alt="">
         <span class="tap"><span><span aria-hidden="true">🗺️</span> <span data-i18n="h.cta.map">Karte öffnen</span></span><small data-i18n="h.cta.mapSub">Toiletten in deiner Nähe</small></span>
       </a>
       <div class="ctas">
@@ -353,6 +375,24 @@ footer a { color: var(--muted); }
         </video>
         <figcaption data-i18n="h.explain.caption">So funktioniert die Bewertung – in 54 Sekunden.</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- Maskottchen Klodwig: Vorstellung und Links zu YouTube/Instagram (nur Links, nichts eingebettet) -->
+  <section class="kl" id="klodwig">
+    <div class="wrap">
+      <div class="kl-card">
+        <img src="icons/klodwig-wave.svg" width="512" height="400" data-i18n-alt="h.kl.alt" alt="Klodwig der Erste, das Maskottchen von Rate My Throne">
+        <div>
+          <span class="eyebrow" data-i18n="h.kl.eyebrow">Unser Maskottchen</span>
+          <h2 data-i18n="h.kl.title">Darf ich vorstellen: Klodwig der Erste</h2>
+          <p data-i18n="h.kl.text"></p>
+          <div class="kl-links">
+            <a class="yt" href="https://www.youtube.com/@KlodwigsWelt" target="_blank" rel="noopener" data-i18n="h.kl.yt">▶️ Klodwigs Welt auf YouTube</a>
+            <a class="ig" href="https://www.instagram.com/ratemythrone_ger/" target="_blank" rel="noopener" data-i18n="h.kl.ig">📸 Instagram</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -552,7 +592,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const toc = buildToc({
   title: t("toc.title"),
   mount: nav => document.querySelector(".stats").after(nav),
-  items: [["so-gehts", "🧭", "h.toc.how"], ["thron-der-woche", "👑", "h.toc.tow"], ["community", "💬", "h.toc.comm"],
+  items: [["so-gehts", "🧭", "h.toc.how"], ["klodwig", "🤴", "h.toc.kl"], ["thron-der-woche", "👑", "h.toc.tow"], ["community", "💬", "h.toc.comm"],
           ["vorplanen", "🗺️", "h.toc.plan"], ["mitmachen", "✍️", "h.toc.join"], ["fragen", "❓", "h.toc.faq"]]
     .map(([id, icon, key]) => ({ id, label: `${icon} ${t(key)}`, text: `${icon} ${t(key)}` }))
 });

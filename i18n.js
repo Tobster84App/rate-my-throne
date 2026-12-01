@@ -59,6 +59,9 @@ const I18N = {
     "share.whatsapp": "WhatsApp", "share.copy": "Link kopieren", "share.copied": "Link kopiert ✓",
     "adm.pCity": "Städte", "adm.topCities": "Beliebteste Städte-Seiten (30 Tage)", "adm.noCities": "Noch keine Aufrufe der Städte-Seiten gezählt.",
     "toc.title": "Inhalt", "h.toc.how": "So geht's", "h.toc.tow": "Thron der Woche", "h.toc.comm": "Warum Community?", "h.toc.plan": "Vorab planen", "h.toc.join": "Mitmachen", "h.toc.faq": "Fragen",
+    "h.toc.kl": "Klodwig", "h.kl.eyebrow": "Unser Maskottchen", "h.kl.title": "Darf ich vorstellen: Klodwig der Erste",
+    "h.kl.text": "Herrscher über alle Throne. Klodwig testet, staunt und verkündet königliche Erlässe – in kurzen Videos für alle, die unterwegs mal müssen.",
+    "h.kl.yt": "▶️ Klodwigs Welt auf YouTube", "h.kl.ig": "📸 Instagram", "h.kl.alt": "Klodwig der Erste, das Maskottchen von Rate My Throne: eine Krone mit Gesicht im Toilettensitz",
     "rank.btn": "Ranglisten", "rank.title": "🏆 Ranglisten", "rank.tab.gold": "✨ Goldene Throne", "rank.tab.court": "👑 Hofstaat",
     "rank.gold.explain": "Die bestbewerteten Throne im sichtbaren Kartenausschnitt. Gezählt werden nur Toiletten mit mindestens 3 Bewertungen – damit kein einzelner Glückstreffer gleich gekrönt wird. Tipp: Karte verschieben, dann neu öffnen.",
     "rank.gold.empty": "Hier hat noch kein Thron 3 Bewertungen. Bewerte die Toiletten in deiner Gegend – vielleicht krönst du den ersten goldenen Thron!",
@@ -261,6 +264,9 @@ const I18N = {
     "share.whatsapp": "WhatsApp", "share.copy": "Copy link", "share.copied": "Link copied ✓",
     "adm.pCity": "Cities", "adm.topCities": "Most viewed city pages (30 days)", "adm.noCities": "No city page views counted yet.",
     "toc.title": "Contents", "h.toc.how": "How it works", "h.toc.tow": "Throne of the week", "h.toc.comm": "Why community?", "h.toc.plan": "Plan ahead", "h.toc.join": "Join", "h.toc.faq": "FAQ",
+    "h.toc.kl": "Klodwig", "h.kl.eyebrow": "Our mascot", "h.kl.title": "Allow me to introduce: Klodwig the First",
+    "h.kl.text": "Ruler of all thrones. Klodwig tests, marvels and issues royal decrees – in short videos for everyone who has to go while out and about.",
+    "h.kl.yt": "▶️ Klodwig's World on YouTube", "h.kl.ig": "📸 Instagram", "h.kl.alt": "Klodwig the First, the Rate My Throne mascot: a crown with a face in a toilet seat",
     "rank.btn": "Rankings", "rank.title": "🏆 Rankings", "rank.tab.gold": "✨ Golden thrones", "rank.tab.court": "👑 Royal court",
     "rank.gold.explain": "The best-rated thrones in the visible map area. Only toilets with at least 3 reviews count – so no single lucky hit gets crowned. Tip: move the map, then open again.",
     "rank.gold.empty": "No throne here has 3 reviews yet. Rate the toilets around you – maybe you'll crown the first golden throne!",
@@ -438,7 +444,7 @@ const fmtNum = (n, digits = 0) => new Intl.NumberFormat(LOCALE, { minimumFractio
 function applyI18n(root = document) {
   document.documentElement.lang = LANG;
   root.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = t(el.dataset.i18n); });
-  for (const attr of ["aria-label", "title", "placeholder", "content"]) {
+  for (const attr of ["aria-label", "title", "placeholder", "content", "alt"]) {
     const key = "i18n" + attr.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
     root.querySelectorAll(`[data-${"i18n-" + attr}]`).forEach(el => el.setAttribute(attr, t(el.dataset[key])));
   }
