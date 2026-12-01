@@ -21,6 +21,7 @@ Stand: 07.11.2026 · Version 0.17
 - Code: https://github.com/Tobster84App/rate-my-throne (Sicherung: Code → Download ZIP; im Drive nur Dokumente)
 
 ## Erledigt seit 0.4
+- Startseite neu (01.12.2026): Kartenvorschau mit großem „Karte öffnen“ direkt unter der Überschrift, kürzerer Text, Leiste „Karte öffnen“ beim Scrollen
 - App-Symbol (Krone aus Toilettensitz), als App installierbar
 - Passwort vergessen/ändern, Konto löschen
 - Moderation: Melden, eigene Bewertungen löschen, Admin-Übersicht (Admin: Konto kerntobias84@gmail.com)
