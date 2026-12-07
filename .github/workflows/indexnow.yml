@@ -1,0 +1,24 @@
+# Meldet geänderte Hauptseiten (Startseite, Karte, Impressum, Datenschutz) per IndexNow an Bing & Co.
+# Die Städte-Seiten meldet der Ablauf „Städte-Seiten“ selbst.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "karte.html", "impressum.html", "datenschutz.html", "i18n.js"]
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Melden
+        run: |
+          sleep 120   # warten, bis GitHub Pages die neue Fassung ausliefert
+          files=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" 2>/dev/null || echo index.html)
+          # i18n.js enthält die Texte aller Hauptseiten
+          if echo "$files" | grep -qx i18n.js; then files="$files index.html karte.html impressum.html datenschutz.html"; fi
+          python3 tools/indexnow.py $files

@@ -113,8 +113,8 @@ const I18N = {
     "toilet.deleteFailed": "Löschen fehlgeschlagen: {e}",
 
     // Startseite
-    "h.title": "Rate My Throne – öffentliche Toiletten finden & bewerten",
-    "h.description": "Öffentliche Toiletten in jeder Stadt finden und bewerten – mit der Community von Rate My Throne.",
+    "h.title": "Öffentliche Toilette in der Nähe finden & bewerten – Rate My Throne",
+    "h.description": "Finde die nächste öffentliche Toilette – kostenlos, mit Wickeltisch oder barrierefrei, mit Öffnungszeiten und ehrlichen Bewertungen.",
     "h.nav.how": "So geht's", "h.nav.join": "Anmelden", "h.nav.map": "Zur Karte",
     "h.h1": "Du musst.<br><em>Wir wissen, wo.</em>",
     "h.lead": "Öffentliche Toiletten in deiner Nähe – mit Bewertung, Öffnungszeiten und Wickeltisch.",
@@ -317,8 +317,8 @@ const I18N = {
     "toilet.notAllowed": "Others have already reviewed this toilet. Only an admin can delete it now.",
     "toilet.deleteFailed": "Couldn't delete: {e}",
 
-    "h.title": "Rate My Throne – find & rate public toilets",
-    "h.description": "Find and rate public toilets in any city – with the Rate My Throne community.",
+    "h.title": "Find & rate a public toilet near you – Rate My Throne",
+    "h.description": "Find the nearest public toilet – free, with baby changing or wheelchair accessible, with opening hours and honest reviews.",
     "h.nav.how": "How it works", "h.nav.join": "Sign in", "h.nav.map": "Open map",
     "h.h1": "You gotta go.<br><em>We know where.</em>",
     "h.lead": "Public toilets near you – with ratings, opening hours and baby changing.",

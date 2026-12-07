@@ -19,15 +19,22 @@ jobs:
       - name: Seiten erzeugen
         run: python3 tools/staedte.py
       - name: Speichern, falls sich etwas geändert hat
+        id: save
         run: |
           git add toiletten toilets sitemap.xml
           if git diff --cached --quiet; then echo "keine Änderungen"; exit 0; fi
+          git diff --cached --name-only > "$RUNNER_TEMP/geaendert.txt"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Städte-Seiten aktualisiert"
           # GitHub antwortet gelegentlich mit Serverfehlern: bis zu 4 Versuche mit Pause
           for wait in 5 15 45 0; do
-            git pull --rebase origin main && git push && exit 0
+            if git pull --rebase origin main && git push; then echo "pushed=1" >> "$GITHUB_OUTPUT"; exit 0; fi
             [ "$wait" = 0 ] && exit 1
             echo "Push fehlgeschlagen, neuer Versuch in ${wait}s"; sleep "$wait"
           done
+      - name: Geänderte Seiten an Suchmaschinen melden (IndexNow)
+        if: steps.save.outputs.pushed == '1'
+        run: |
+          sleep 120   # warten, bis GitHub Pages die neuen Seiten ausliefert
+          python3 tools/indexnow.py $(cat "$RUNNER_TEMP/geaendert.txt")
