@@ -21,6 +21,7 @@ Stand: 07.11.2026 · Version 0.17
 - Code: https://github.com/Tobster84App/rate-my-throne (Sicherung: Code → Download ZIP; im Drive nur Dokumente)
 
 ## Erledigt seit 0.4
+- SEO (07.12.2026): IndexNow für Bing & Co., neuer Titel/Beschreibung der Startseite, Texte für AlternativeTo und OSM-Wiki vorbereitet
 - Klodwig auf der Startseite (01.12.2026): eigener Abschnitt mit Links zu YouTube/Instagram, kleiner Klodwig über der Kartenvorschau
 - Startseite neu (01.12.2026): Kartenvorschau mit großem „Karte öffnen“ direkt unter der Überschrift, kürzerer Text, Leiste „Karte öffnen“ beim Scrollen
 - App-Symbol (Krone aus Toilettensitz), als App installierbar
