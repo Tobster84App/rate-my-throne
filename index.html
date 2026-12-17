@@ -240,6 +240,9 @@ nav.toc { display: block; padding-block: 0; gap: 0; }
 .tabs button[aria-selected="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
 label { display: block; font-weight: 600; font-size: 14px; margin-top: 12px; }
 input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); margin-top: 4px; }
+label.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+label.check input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; }
+label.check[hidden] { display: none; }
 .form-card .btn { width: 100%; margin-top: 18px; }
 .error { color: var(--warn); font-size: 14px; min-height: 1.2em; margin: 10px 0 0; }
 .hint { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
@@ -507,6 +510,7 @@ footer a { color: var(--muted); }
               <label for="aPw" data-i18n="auth.password"></label>
               <input type="password" id="aPw" required minlength="8" autocomplete="new-password">
             </div>
+            <label class="check age" id="ageField"><input type="checkbox" id="aAge" required> <span data-i18n="auth.age"></span></label>
             <p class="error" id="authErr"></p>
             <button type="submit" class="btn royal" id="authSubmit" data-i18n="auth.register"></button>
             <p class="hint" id="authHint" data-i18n="h.join.hint"></p>
@@ -551,6 +555,7 @@ footer a { color: var(--muted); }
       <a href="toiletten/" data-i18n="h.footer.cities">Städte</a>
       <a href="https://www.instagram.com/ratemythrone_ger/" target="_blank" rel="noopener me" data-i18n="h.footer.insta">📸 Instagram</a>
       <a href="https://www.youtube.com/@KlodwigsWelt" target="_blank" rel="noopener me" data-i18n="h.footer.yt">▶️ YouTube</a>
+      <a href="kontakt.html" data-i18n="h.footer.contact">Kontakt</a>
       <a href="impressum.html" data-i18n="h.footer.imprint">Impressum</a>
       <a href="datenschutz.html" data-i18n="h.footer.privacy">Datenschutz</a>
     </nav>
@@ -646,6 +651,8 @@ function setMode(m) {
   $("tabLogin").setAttribute("aria-selected", !reg);
   $("userField").hidden = !reg;
   $("aUser").required = reg;
+  $("ageField").hidden = !reg;
+  $("aAge").required = reg;
   $("pwField").hidden = forgot;
   $("aPw").required = !forgot;
   $("aPw").autocomplete = reg ? "new-password" : "current-password";
@@ -677,6 +684,7 @@ $("authForm").onsubmit = async e => {
       return;
     }
     if (mode === "register") {
+      if (!$("aAge").checked) { err.textContent = t("auth.ageErr"); return; }
       const username = $("aUser").value.trim();
       const { data: taken } = await db.from("profiles").select("id").ilike("username", username.replace(/[\\%_]/g, "\\$&")).limit(1);
       if (taken?.length) { err.textContent = t("auth.taken"); return; }

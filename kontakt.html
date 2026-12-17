@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1f4d">
+<title>Kontakt · Rate My Throne</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><svg viewBox="86 100 340 332" aria-hidden="true"><path d="M120 300 104 150l84 70 68-110 68 110 84-70-16 150z" fill="#e3b341"/><ellipse cx="256" cy="330" rx="142" ry="74" fill="none" stroke="#e3b341" stroke-width="36"/></svg>Rate My&nbsp;<span>Throne</span></a>
+  <a class="lang" data-lang-switch href="?lang=en">EN</a>
+</header>
+
+<main>
+  <h1 data-i18n="ct.title">Kontakt</h1>
+  <p data-i18n="ct.lead"></p>
+
+  <form class="card contact" id="ctForm" novalidate>
+    <label for="ctTopic" data-i18n="ct.topic"></label>
+    <select id="ctTopic">
+      <option value="question" data-i18n="ct.t.question"></option>
+      <option value="report" data-i18n="ct.t.report"></option>
+      <option value="privacy" data-i18n="ct.t.privacy"></option>
+      <option value="other" data-i18n="ct.t.other"></option>
+    </select>
+
+    <div id="ctReport" hidden>
+      <p class="note" data-i18n="ct.reportInfo"></p>
+      <label for="ctUrl" data-i18n="ct.url"></label>
+      <input type="text" id="ctUrl" maxlength="500" inputmode="url" data-i18n-placeholder="ct.urlPh">
+    </div>
+
+    <label for="ctMail" data-i18n="ct.email"></label>
+    <input type="email" id="ctMail" required maxlength="200" autocomplete="email">
+
+    <label for="ctMsg" id="ctMsgLabel" data-i18n="ct.message"></label>
+    <textarea id="ctMsg" required minlength="5" maxlength="4000" rows="6"></textarea>
+
+    <label class="check" id="ctFaithBox" hidden><input type="checkbox" id="ctFaith"> <span data-i18n="ct.faith"></span></label>
+
+    <!-- Fangfeld für Roboter: für Menschen unsichtbar, bleibt leer -->
+    <div class="hp" aria-hidden="true"><label for="ctWeb">Website</label><input type="text" id="ctWeb" tabindex="-1" autocomplete="off"></div>
+
+    <p class="muted" data-i18n="ct.privacy"></p>
+    <p class="error" id="ctErr" role="alert"></p>
+    <button type="submit" class="send" id="ctSend" data-i18n="ct.send"></button>
+  </form>
+
+  <div class="card contact" id="ctDone" hidden>
+    <h2 data-i18n="ct.doneTitle"></h2>
+    <p data-i18n="ct.doneText"></p>
+  </div>
+
+  <nav class="back"><a href="./" data-i18n="h.footer.home">Startseite</a><a href="karte.html" data-i18n="h.footer.map">Karte</a><a href="impressum.html" data-i18n="h.footer.imprint">Impressum</a><a href="datenschutz.html" data-i18n="h.footer.privacy">Datenschutz</a></nav>
+</main>
+
+<script src="i18n.js"></script>
+<script src="vendor/supabase.js"></script>
+<script>
+applyI18n();
+document.title = t("ct.title") + " · Rate My Throne";
+const db = supabase.createClient("https://bzgeqaseogawdptaqzgq.supabase.co", "sb_publishable_Uoawl08FsfsJwdv3eLVV0A_Zh5tT6EE", { auth: { persistSession: false } });
+const $ = id => document.getElementById(id);
+
+// Aus der Karte: kontakt.html?thema=report&url=… füllt das Formular vor
+const q = new URLSearchParams(location.search);
+if (["question", "report", "privacy", "other"].includes(q.get("thema"))) $("ctTopic").value = q.get("thema");
+if (q.get("url")) $("ctUrl").value = q.get("url").slice(0, 500);
+
+function topicChanged() {
+  const rep = $("ctTopic").value === "report";
+  $("ctReport").hidden = !rep;
+  $("ctFaithBox").hidden = !rep;
+  $("ctMsgLabel").textContent = t(rep ? "ct.reason" : "ct.message");
+}
+$("ctTopic").onchange = topicChanged;
+topicChanged();
+
+$("ctForm").onsubmit = async e => {
+  e.preventDefault();
+  const err = $("ctErr"); err.textContent = "";
+  const topic = $("ctTopic").value, email = $("ctMail").value.trim(), msg = $("ctMsg").value.trim(), url = $("ctUrl").value.trim();
+  if ($("ctWeb").value) return;   // Roboter
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = t("ct.errMail"); $("ctMail").focus(); return; }
+  if (msg.length < 5) { err.textContent = t("ct.errMsg"); $("ctMsg").focus(); return; }
+  if (topic === "report" && !url) { err.textContent = t("ct.errUrl"); $("ctUrl").focus(); return; }
+  if (topic === "report" && !$("ctFaith").checked) { err.textContent = t("ct.errFaith"); return; }
+  $("ctSend").disabled = true;
+  const { error } = await db.rpc("send_contact", { p_topic: topic, p_email: email, p_message: msg,
+    p_url: topic === "report" ? url : null, p_good_faith: topic === "report" && $("ctFaith").checked, p_lang: LANG });
+  $("ctSend").disabled = false;
+  if (error) { err.textContent = /rate_limited/.test(error.message) ? t("ct.errBusy") : t("ct.errSend"); return; }
+  $("ctForm").hidden = true; $("ctDone").hidden = false; scrollTo(0, 0);
+};
+</script>
+</body>
+</html>

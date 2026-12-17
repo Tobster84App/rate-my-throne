@@ -39,3 +39,19 @@ main h2 { scroll-margin-top: 70px; }
 /* Firmenlogo im Impressum */
 .company-logo { display: block; margin-top: 22px; }
 .company-logo img { display: block; width: 220px; max-width: 100%; height: auto; }
+
+/* Kontaktformular */
+.contact { padding: 18px 22px 22px; display: grid; gap: 6px; }
+.contact label { font-weight: 700; margin-top: 10px; }
+.contact input[type=text], .contact input[type=email], .contact select, .contact textarea { width: 100%; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; }
+.contact textarea { resize: vertical; min-height: 140px; }
+.contact :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.contact .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+.contact .check input { margin-top: 5px; width: 18px; height: 18px; flex: none; }
+.contact .note { background: color-mix(in srgb, var(--gold) 16%, transparent); border-radius: 10px; padding: 10px 12px; margin: 8px 0 0; font-size: 15px; }
+.contact .error { color: #c2362b; font-weight: 600; min-height: 1em; margin: 4px 0; }
+.contact .send { margin-top: 6px; border: 0; border-radius: 14px; padding: 15px 22px; background: var(--royal); color: #fff; font: 800 17px/1 var(--display); cursor: pointer; }
+.contact .send:disabled { opacity: .6; }
+@media (prefers-color-scheme: dark) { .contact .send { background: var(--gold); color: var(--royal); } .contact .error { color: #ff8a80; } }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact[hidden], .contact [hidden] { display: none !important; }

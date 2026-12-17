@@ -125,6 +125,7 @@ main { position: relative; flex: 1; min-height: 0; }
 
 /* Werbefläche */
 #ad a { color: inherit; }
+.legal-report { margin: 18px 0 0; font-size: 13px; text-align: center; } .legal-report a { color: var(--muted); }
 #ad { background: var(--surface); border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; text-align: center;
   padding: 8px max(16px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 
@@ -182,6 +183,7 @@ input[type=text], input[type=email], input[type=password], textarea { width: 100
 .report-form label.check { margin-top: 4px; }
 .badge { display: inline-block; font-size: 12px; font-weight: 700; color: var(--royal); background: var(--gold); border-radius: 999px; padding: 3px 10px; margin: 2px 0 6px; }
 .report-item { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+.report-item.done { opacity: .55; }
 .live { background: var(--bg); border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-size: 13px; display: grid; gap: 6px; }
 .live .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .live .tag { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; font-size: 12px; }
@@ -678,7 +680,8 @@ function showToilet(tl, dist) {
       <div class="review" data-id="${r.id}"><span class="rscore" style="background:${scoreColor(revScore(r))}">${fmtNum(revScore(r), 1)}</span><strong>${esc(r.profiles?.username ?? "?")}</strong>${titleBadge(r.user_id)} <span class="muted">${new Date(r.created_at).toLocaleDateString(LOCALE)}</span>
         <div class="muted">${CATS.map(c => c.label + " " + r[c.key]).join(" · ")}${r.free ? " · " + t("m.review.free") : ""}${r.barrierfree ? " · " + t("m.review.barrierfree") : ""}${r.changing ? " · " + t("m.review.changing") : ""}</div>
         ${r.comment ? `<p>${esc(r.comment)}</p>` : ""}
-        ${reviewActions(r)}</div>`).join("")}</div>`;
+        ${reviewActions(r)}</div>`).join("")}</div>
+    <p class="legal-report"><a href="${reportLink(tl)}">⚑ ${t("mod.reportLegal")}</a></p>`;
   sheet.hidden = false;
   bindReviewActions(tl);
   bindToiletDelete(tl);
@@ -821,6 +824,12 @@ function reviewActions(r) {
   return `<div class="rev-actions">${parts.join("")}</div>`;
 }
 
+// Meldeweg für rechtswidrige Inhalte ohne Konto (DSA Art. 16): Kontaktformular mit vorausgefülltem Link
+function reportLink(tl) {
+  const url = `https://www.rate-my-throne.com/karte.html?toilette=${encodeURIComponent(tl.id)}`;
+  return `kontakt.html?thema=report&url=${encodeURIComponent(url)}${LANG === "en" ? "&lang=en" : ""}`;
+}
+
 // Löscht eine Bewertung; gibt eine Fehlermeldung zurück oder null
 async function deleteReview(id) {
   const { data, error } = await db.from("reviews").delete().eq("id", id).select("id");
@@ -865,6 +874,36 @@ function bindReviewActions(tl) {
 }
 
 // Admin: offene Meldungen ansehen und bearbeiten
+// Admin: Nachrichten aus dem Kontaktformular (kontakt.html) – abhaken, beantworten (Mailprogramm), löschen
+async function showMessages() {
+  const { data, error } = await db.from("contact_messages").select("*").order("done").order("created_at", { ascending: false }).limit(200);
+  sheet.innerHTML = `${closeBtn()}<h2>${t("adm.msgsTitle")}</h2>
+    ${error ? `<p class="error">${esc(error.message)}</p>` : (data ?? []).length ? "" : `<p class="muted empty">${throneMark}<span>${t("adm.noMsgs")}</span></p>`}
+    ${(data ?? []).map(m => `<div class="report-item${m.done ? " done" : ""}" data-msg="${m.id}">
+      <strong>${t("ct.t." + m.topic)}</strong> <span class="muted">· ${new Date(m.created_at).toLocaleString(LOCALE)} · ${esc(m.email)} · ${m.lang.toUpperCase()}</span>
+      ${m.content_url ? `<div class="muted">🔗 ${esc(m.content_url)}${m.good_faith ? " · " + t("adm.msgFaith") : ""}</div>` : ""}
+      <p style="white-space:pre-wrap">${esc(m.message)}</p>
+      <div class="actions"><a class="btn" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent("Rate My Throne – " + t("ct.t." + m.topic))}">${t("adm.msgReply")}</a>
+      <button type="button" class="btn" data-act="done">${m.done ? t("adm.msgUndo") : t("adm.msgDone")}</button>
+      <button type="button" class="btn danger" data-act="del">${t("adm.msgDelete")}</button></div>
+      <p class="error"></p></div>`).join("")}`;
+  sheet.hidden = false;
+  sheet.querySelectorAll("[data-msg]").forEach(item => {
+    const id = +item.dataset.msg, m = data.find(x => x.id === id), err = item.querySelector(".error");
+    item.querySelector('[data-act="done"]').onclick = async () => {
+      const { error } = await db.from("contact_messages").update({ done: !m.done }).eq("id", id);
+      if (error) { err.textContent = error.message; return; }
+      await refreshUser(); showMessages();
+    };
+    item.querySelector('[data-act="del"]').onclick = async e => {
+      if (!e.target.dataset.sure) { e.target.dataset.sure = "1"; e.target.textContent = t("mod.deleteSure"); return; }
+      const { error } = await db.from("contact_messages").delete().eq("id", id);
+      if (error) { err.textContent = error.message; return; }
+      await refreshUser(); showMessages();
+    };
+  });
+}
+
 async function showReports() {
   const { data, error } = await db.from("review_reports")
     .select("id, reason, note, review_id, reviews(id, toilet_ref, comment, user_id, profiles(username))")
@@ -964,6 +1003,7 @@ function showAuth(after, mode = "login") {
       <label for="aMail">${t("auth.email")}</label><input type="email" id="aMail" required autocomplete="email">
       ${reg ? `<label for="aUser">${t("auth.username")}</label><input type="text" id="aUser" required minlength="3" maxlength="30" pattern="[^@]+" autocomplete="username">` : ""}
       <label for="aPw">${t("auth.password")}</label><input type="password" id="aPw" required minlength="8" autocomplete="${reg ? "new-password" : "current-password"}">
+      ${reg ? `<label class="check"><input type="checkbox" id="aAge" required> ${t("auth.age")}</label>` : ""}
       <p class="error" id="authErr"></p>
       <div class="actions"><button type="submit" class="btn primary">${reg ? t("auth.register") : t("auth.login")}</button>
       <button type="button" class="btn" id="switchMode">${reg ? t("auth.haveAccount") : t("auth.newAccount")}</button></div>
@@ -978,6 +1018,7 @@ function showAuth(after, mode = "login") {
     const email = aMail.value.trim(), password = aPw.value;
     err.textContent = "";
     if (reg) {
+      if (!document.getElementById("aAge").checked) { err.textContent = t("auth.ageErr"); return; }
       const username = aUser.value.trim();
       const { data: taken } = await db.from("profiles").select("id").ilike("username", username.replace(/[\\%_]/g, "\\$&")).limit(1);
       if (taken?.length) { err.textContent = t("auth.taken"); return; }
@@ -1007,6 +1048,9 @@ async function refreshUser() {
     if (user.isAdmin) {
       const { data: all } = await db.from("review_reports").select("review_id");
       user.openReports = new Set((all ?? []).map(r => r.review_id)).size;
+      const { count } = await db.from("contact_messages").select("id", { count: "exact", head: true }).eq("done", false);
+      user.openMsgs = count ?? 0;
+      user.openReports += user.openMsgs;
     }
   } else user = null;
   const btn = document.getElementById("btnUser");
@@ -1018,7 +1062,8 @@ document.getElementById("btnUser").onclick = () => {
     <h2 class="hello">${throneMark}${t("m.user.hello", { u: esc(user.username) })}</h2>
     ${user.isAdmin ? `<span class="badge">👑 ${t("mod.admin")}</span>` : ""}
     <div id="myRank"></div>
-    <div class="actions">${user.isAdmin ? `<button type="button" class="btn primary" id="reports">${t("mod.reports", { n: user.openReports })}</button>
+    <div class="actions">${user.isAdmin ? `<button type="button" class="btn primary" id="reports">${t("mod.reports", { n: user.openReports - (user.openMsgs || 0) })}</button>
+    <button type="button" class="btn primary" id="msgs">${t("adm.msgs", { n: user.openMsgs || 0 })}</button>
     <button type="button" class="btn primary" id="users">${t("adm.users")}</button>
     <button type="button" class="btn primary" id="stats">${t("adm.stats")}</button>` : ""}
     <button type="button" class="btn" id="logout">${t("auth.logout")}</button>
@@ -1031,7 +1076,7 @@ document.getElementById("btnUser").onclick = () => {
   document.getElementById("changePw").onclick = showNewPassword;
   document.getElementById("rename").onclick = showRename;
   document.getElementById("delAcc").onclick = showDeleteAccount;
-  if (user.isAdmin) { document.getElementById("reports").onclick = showReports; document.getElementById("users").onclick = showUsers; document.getElementById("stats").onclick = showStats; }
+  if (user.isAdmin) { document.getElementById("msgs").onclick = showMessages; document.getElementById("reports").onclick = showReports; document.getElementById("users").onclick = showUsers; document.getElementById("stats").onclick = showStats; }
 };
 
 // ===== Teilen: Link auf genau diese Toilette (Handy: Teilen-Menü des Systems, sonst WhatsApp oder Link kopieren) =====
