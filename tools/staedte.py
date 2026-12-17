@@ -17,7 +17,10 @@ BASE = "https://www.rate-my-throne.com/"
 SUPABASE = "https://bzgeqaseogawdptaqzgq.supabase.co"
 KEY = "sb_publishable_Uoawl08FsfsJwdv3eLVV0A_Zh5tT6EE"
 UA = "RateMyThrone-Staedteseiten/1.0 (+https://www.rate-my-throne.com; info@rate-my-throne.com)"
-MAX_LOOKUPS = 1000  # Nominatim-Straßenabfragen pro Lauf (Rest folgt in den nächsten Läufen)
+MAX_LOOKUPS = 250   # Nominatim-Straßenabfragen pro Lauf (Rest folgt in den nächsten Läufen)
+# Nominatim-Regeln: regelmäßig laufende Skripte höchstens 4 Abfragen pro Minute → mindestens 15 s Abstand
+# (https://operations.osmfoundation.org/policies/nominatim/, gelesen 17.12.2026)
+NOMINATIM_PAUSE = 15.5
 MAX_LIST = 300      # höchstens so viele Toiletten pro Seite auflisten (die nächsten zur Innenstadt)
 
 # Orte je Gruppe: (Gruppentitel, Ländercode, Umkreis km, Orte). Ein Ort ist "Name" oder ("Name", "Suchbegriff", Ländercode, km).
@@ -161,7 +164,7 @@ def geocode(c, places, online):
         return True
     key = f"{c['query']}|{c['cc']}"
     if key not in places and online:
-        time.sleep(1.1)
+        time.sleep(NOMINATIM_PAUSE)
         q = urllib.parse.urlencode({"q": c["query"], "format": "jsonv2", "limit": 1, "countrycodes": c["cc"], "accept-language": "de"})
         try:
             res = get_json(f"https://nominatim.openstreetmap.org/search?{q}", {})
@@ -181,7 +184,7 @@ def street(r, cache, online):
     if not online or lookups >= MAX_LOOKUPS:
         return None
     lookups += 1
-    time.sleep(1.1)
+    time.sleep(NOMINATIM_PAUSE)
     try:
         j = get_json(f"https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&accept-language=de&lat={r['lat']}&lon={r['lon']}", {})
         a = j.get("address", {})
