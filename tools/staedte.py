@@ -207,14 +207,16 @@ CSS = """
 .kpi{background:var(--surface);border-radius:14px;padding:12px 14px}
 .kpi b{display:block;font:800 26px/1.1 var(--display)}
 .kpi span{color:var(--muted);font-size:14px}
+.first{background:color-mix(in srgb,#e3b341 18%,var(--surface));border-radius:14px;padding:12px 16px}
 ol.list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 ol.list li{background:var(--surface);border-radius:14px;padding:12px 16px;max-width:none}
 ol.list h3{font:700 17px/1.3 var(--display);margin:0}
 .where{color:var(--muted);font-size:14px;margin:2px 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
-.chip.ok{border-color:#1f9d63;color:#1f9d63}
-.chip.no{border-color:#c0392b;color:#c0392b}
+.chip.ok{border-color:#14714a;color:#14714a}
+.chip.no{border-color:#b03024;color:#b03024}
+@media (prefers-color-scheme:dark){.chip.ok{border-color:#3ecf8e;color:#3ecf8e}.chip.no{border-color:#ff8a80;color:#ff8a80}}
 .go{font-weight:700;font-size:14px}
 .cities{display:flex;flex-wrap:wrap;gap:8px}
 .cities a{background:var(--surface);border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:600}
@@ -233,6 +235,7 @@ TX = {
     h1="Öffentliche Toiletten in {c}",
     lead="Rate My Throne kennt <strong>{n} öffentliche Toiletten</strong> im Umkreis von {km} km um die Innenstadt von {c}. {free} davon sind kostenlos, {wc} rollstuhlgerecht und {ch} haben einen Wickeltisch. Die Liste ist nach Entfernung zur Innenstadt sortiert.",
     cta="Karte von {c} öffnen", k_n="Toiletten", k_free="kostenlos", k_wc="rollstuhlgerecht", k_ch="mit Wickeltisch", k_rated="bewertet",
+    first="Hier ist der Thron noch frei: Sei die erste Person, die eine Toilette in {c} bewertet – <a rel=\"nofollow\" href=\"{map}\">auf der Karte</a>.",
     q_free="Wo gibt es kostenlose Toiletten in {c}?", a_free="Am nächsten zur Innenstadt: {x}.",
     q_ch="Wo finde ich einen Wickeltisch in {c}?", a_ch="Zum Beispiel hier: {x}. Für die Planung mit Kind kannst du auf der Karte nach „Wickeltisch“ und „familienfreundlich“ filtern.",
     q_wc="Barrierefreie Toiletten in {c}", a_wc="Rollstuhlgerecht laut Eintrag: {x}.",
@@ -254,6 +257,7 @@ TX = {
     h1="Public toilets in {c}",
     lead="Rate My Throne knows <strong>{n} public toilets</strong> within {km} km of the centre of {c}. {free} of them are free, {wc} are wheelchair accessible and {ch} have baby changing facilities. The list is sorted by distance from the centre.",
     cta="Open the map of {c}", k_n="toilets", k_free="free", k_wc="wheelchair accessible", k_ch="baby changing", k_rated="reviewed",
+    first="The throne is still vacant: be the first to rate a toilet in {c} – <a rel=\"nofollow\" href=\"{map}\">on the map</a>.",
     q_free="Where are free public toilets in {c}?", a_free="Closest to the centre: {x}.",
     q_ch="Where can I change a baby in {c}?", a_ch="For example here: {x}. Planning with kids? Filter the map by “baby changing” and “family-friendly”.",
     q_wc="Accessible toilets in {c}", a_wc="Wheelchair accessible according to the listing: {x}.",
@@ -365,8 +369,9 @@ def chips(r, lang):
 
 
 def nearest_names(rows, cond, lang, n=3):
-    sel = [r for r in rows if cond(r)][:n]
-    return [label(r, lang) + (f" – {r['street']}" if r.get("street") else "") for r in sel]
+    """Die nächsten n Toiletten als Text; gleiche Bezeichnung (z. B. zwei Anlagen am selben Platz) nur einmal"""
+    names = (label(r, lang) + (f" – {r['street']}" if r.get("street") else "") for r in rows if cond(r))
+    return list(dict.fromkeys(names))[:n]
 
 
 def page_url(c, lang):
@@ -432,9 +437,10 @@ def city_page(c, rows, others, stand, lang):
     <div class="kpi"><b>{free}</b><span>{t["k_free"]}</span></div>
     <div class="kpi"><b>{wc}</b><span>{t["k_wc"]}</span></div>
     <div class="kpi"><b>{ch}</b><span>{t["k_ch"]}</span></div>
-    <div class="kpi"><b>{rated}</b><span>{t["k_rated"]}</span></div>
-  </div>
+{f'    <div class="kpi"><b>{rated}</b><span>{t["k_rated"]}</span></div>' + chr(10) if rated else ""}  </div>
 """)
+    if not rated:   # „0 bewertet“ schreckt ab – lieber einladen
+        p.append(f'  <p class="first">👑 {t["first"].format(**v, map=map_url)}</p>\n')
     tips = []
     for key, cond in (("free", lambda r: r.get("fee") == "no"), ("ch", lambda r: r.get("changing_table") == "yes"),
                       ("wc", lambda r: r.get("wheelchair") in ("yes", "designated"))):

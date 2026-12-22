@@ -21,6 +21,7 @@ Stand: 07.11.2026 · Version 0.17
 - Code: https://github.com/Tobster84App/rate-my-throne (Sicherung: Code → Download ZIP; im Drive nur Dokumente)
 
 ## Erledigt seit 0.4
+- Optimierung (22.12.2026): Werbefilm spart Datenvolumen, bessere Kontraste, kürzere Handy-Startseite, Städte-Seiten ohne doppelte Nennungen und ohne „0 bewertet“
 - Rechtsprüfung umgesetzt (17.12.2026): Kontaktformular mit Meldeweg ohne Konto, Konto ab 16, Löschfristen, Datenschutz/Impressum ergänzt, Lizenzhinweise, Nominatim gedrosselt
 - SEO (07.12.2026): IndexNow für Bing & Co., neuer Titel/Beschreibung der Startseite, Texte für AlternativeTo und OSM-Wiki vorbereitet
 - Klodwig auf der Startseite (01.12.2026): eigener Abschnitt mit Links zu YouTube/Instagram, kleiner Klodwig über der Kartenvorschau
