@@ -28,14 +28,16 @@
 .kpi{background:var(--surface);border-radius:14px;padding:12px 14px}
 .kpi b{display:block;font:800 26px/1.1 var(--display)}
 .kpi span{color:var(--muted);font-size:14px}
+.first{background:color-mix(in srgb,#e3b341 18%,var(--surface));border-radius:14px;padding:12px 16px}
 ol.list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 ol.list li{background:var(--surface);border-radius:14px;padding:12px 16px;max-width:none}
 ol.list h3{font:700 17px/1.3 var(--display);margin:0}
 .where{color:var(--muted);font-size:14px;margin:2px 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
-.chip.ok{border-color:#1f9d63;color:#1f9d63}
-.chip.no{border-color:#c0392b;color:#c0392b}
+.chip.ok{border-color:#14714a;color:#14714a}
+.chip.no{border-color:#b03024;color:#b03024}
+@media (prefers-color-scheme:dark){.chip.ok{border-color:#3ecf8e;color:#3ecf8e}.chip.no{border-color:#ff8a80;color:#ff8a80}}
 .go{font-weight:700;font-size:14px}
 .cities{display:flex;flex-wrap:wrap;gap:8px}
 .cities a{background:var(--surface);border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:600}
@@ -57,8 +59,8 @@ ol.list h3{font:700 17px/1.3 var(--display);margin:0}
     <div class="kpi"><b>24</b><span>kostenlos</span></div>
     <div class="kpi"><b>26</b><span>rollstuhlgerecht</span></div>
     <div class="kpi"><b>4</b><span>mit Wickeltisch</span></div>
-    <div class="kpi"><b>0</b><span>bewertet</span></div>
   </div>
+  <p class="first">👑 Hier ist der Thron noch frei: Sei die erste Person, die eine Toilette in Florenz bewertet – <a rel="nofollow" href="../karte.html?lat=43.7698&amp;lon=11.25564">auf der Karte</a>.</p>
   <h2>Wo gibt es kostenlose Toiletten in Florenz?</h2><p>Am nächsten zur Innenstadt: Öffentliche Toilette – Piazza di Santa Croce, Quartiere 1; Öffentliche Toilette – Via dei Ginori, Quartiere 1; Öffentliche Toilette – Via del Galluzzo, Quartiere 1.</p>
   <h2>Wo finde ich einen Wickeltisch in Florenz?</h2><p>Zum Beispiel hier: Öffentliche Toilette – Via Filippina, Quartiere 1; Öffentliche Toilette – Via di Bagno a Ripoli, Quartiere 1; Öffentliche Toilette – Quartiere 1. Für die Planung mit Kind kannst du auf der Karte nach „Wickeltisch“ und „familienfreundlich“ filtern.</p>
   <h2>Barrierefreie Toiletten in Florenz</h2><p>Rollstuhlgerecht laut Eintrag: Toilette (Gucci Museum Coffee House) – Quartiere 1; Öffentliche Toilette – Via Filippina, Quartiere 1; Öffentliche Toilette – Borgo Santa Croce, Quartiere 1.</p>
@@ -212,10 +214,10 @@ ol.list h3{font:700 17px/1.3 var(--display);margin:0}
       <a class="go" rel="nofollow" href="../karte.html?toilette=osm-node13963471055">Auf der Karte zeigen und bewerten →</a></li>
   </ol>
   <h2>Weitere Orte in der Nähe</h2>
-  <div class="cities"><a href="venedig.html">Venedig</a><a href="rom.html">Rom</a><a href="innsbruck.html">Innsbruck</a><a href="oberstdorf.html">Oberstdorf</a><a href="garmisch-partenkirchen.html">Garmisch-Partenkirchen</a><a href="fuessen.html">Füssen</a><a href="lindau.html">Lindau (Bodensee)</a><a href="berchtesgaden.html">Berchtesgaden</a></div>
+  <div class="cities"><a href="rom.html">Rom</a><a href="innsbruck.html">Innsbruck</a><a href="oberstdorf.html">Oberstdorf</a><a href="garmisch-partenkirchen.html">Garmisch-Partenkirchen</a><a href="fuessen.html">Füssen</a><a href="lindau.html">Lindau (Bodensee)</a><a href="berchtesgaden.html">Berchtesgaden</a><a href="zuerich.html">Zürich</a></div>
 <script>if(!navigator.webdriver&&!/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent))fetch("https://bzgeqaseogawdptaqzgq.supabase.co/rest/v1/rpc/count_view",{method:"POST",headers:{"apikey":"sb_publishable_Uoawl08FsfsJwdv3eLVV0A_Zh5tT6EE","Authorization":"Bearer sb_publishable_Uoawl08FsfsJwdv3eLVV0A_Zh5tT6EE","Content-Type":"application/json"},body:JSON.stringify({p:"city:florenz"})}).catch(()=>{});</script>
 
-  <p class="muted">Toilettendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), ergänzt und bewertet von der Rate-My-Throne-Community. Angaben ohne Gewähr, Stand 21.12.2026.</p>
+  <p class="muted">Toilettendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), ergänzt und bewertet von der Rate-My-Throne-Community. Angaben ohne Gewähr, Stand 22.12.2026.</p>
   <nav class="back"><a href="../">Startseite</a><a href="../karte.html">Karte</a><a href="./">Alle Städte</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav>
 </main>
 </body>

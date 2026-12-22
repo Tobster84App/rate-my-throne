@@ -28,14 +28,16 @@
 .kpi{background:var(--surface);border-radius:14px;padding:12px 14px}
 .kpi b{display:block;font:800 26px/1.1 var(--display)}
 .kpi span{color:var(--muted);font-size:14px}
+.first{background:color-mix(in srgb,#e3b341 18%,var(--surface));border-radius:14px;padding:12px 16px}
 ol.list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 ol.list li{background:var(--surface);border-radius:14px;padding:12px 16px;max-width:none}
 ol.list h3{font:700 17px/1.3 var(--display);margin:0}
 .where{color:var(--muted);font-size:14px;margin:2px 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
-.chip.ok{border-color:#1f9d63;color:#1f9d63}
-.chip.no{border-color:#c0392b;color:#c0392b}
+.chip.ok{border-color:#14714a;color:#14714a}
+.chip.no{border-color:#b03024;color:#b03024}
+@media (prefers-color-scheme:dark){.chip.ok{border-color:#3ecf8e;color:#3ecf8e}.chip.no{border-color:#ff8a80;color:#ff8a80}}
 .go{font-weight:700;font-size:14px}
 .cities{display:flex;flex-wrap:wrap;gap:8px}
 .cities a{background:var(--surface);border-radius:999px;padding:6px 14px;text-decoration:none;font-weight:600}
@@ -57,9 +59,9 @@ ol.list h3{font:700 17px/1.3 var(--display);margin:0}
     <div class="kpi"><b>5</b><span>kostenlos</span></div>
     <div class="kpi"><b>5</b><span>rollstuhlgerecht</span></div>
     <div class="kpi"><b>1</b><span>mit Wickeltisch</span></div>
-    <div class="kpi"><b>0</b><span>bewertet</span></div>
   </div>
-  <h2>Wo gibt es kostenlose Toiletten in Titisee-Neustadt?</h2><p>Am nächsten zur Innenstadt: Öffentliche Toilette – Neustädter Straße; Öffentliche Toilette – Strandbadstraße; Öffentliche Toilette – Strandbadstraße.</p>
+  <p class="first">👑 Hier ist der Thron noch frei: Sei die erste Person, die eine Toilette in Titisee-Neustadt bewertet – <a rel="nofollow" href="../karte.html?lat=47.9003&amp;lon=8.1546">auf der Karte</a>.</p>
+  <h2>Wo gibt es kostenlose Toiletten in Titisee-Neustadt?</h2><p>Am nächsten zur Innenstadt: Öffentliche Toilette – Neustädter Straße; Öffentliche Toilette – Strandbadstraße; Öffentliche Toilette – Seerundweg.</p>
   <h2>Wo finde ich einen Wickeltisch in Titisee-Neustadt?</h2><p>Zum Beispiel hier: Öffentliche Toilette – Neustädter Straße. Für die Planung mit Kind kannst du auf der Karte nach „Wickeltisch“ und „familienfreundlich“ filtern.</p>
   <h2>Barrierefreie Toiletten in Titisee-Neustadt</h2><p>Rollstuhlgerecht laut Eintrag: Öffentliche Toilette – Neustädter Straße; Öffentliche Toilette – Seestraße; Erlebnistoilette Schwarzwald – Seestraße.</p>
   <h2>Alle 10 Toiletten in Titisee-Neustadt</h2>
@@ -89,7 +91,7 @@ ol.list h3{font:700 17px/1.3 var(--display);margin:0}
   <div class="cities"><a href="freiburg-im-breisgau.html">Freiburg im Breisgau</a><a href="rust.html">Rust (Europa-Park)</a><a href="zuerich.html">Zürich</a><a href="konstanz.html">Konstanz</a><a href="baden-baden.html">Baden-Baden</a><a href="pforzheim.html">Pforzheim</a><a href="lindau.html">Lindau (Bodensee)</a><a href="stuttgart.html">Stuttgart</a></div>
 <script>if(!navigator.webdriver&&!/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent))fetch("https://bzgeqaseogawdptaqzgq.supabase.co/rest/v1/rpc/count_view",{method:"POST",headers:{"apikey":"sb_publishable_Uoawl08FsfsJwdv3eLVV0A_Zh5tT6EE","Authorization":"Bearer sb_publishable_Uoawl08FsfsJwdv3eLVV0A_Zh5tT6EE","Content-Type":"application/json"},body:JSON.stringify({p:"city:titisee-neustadt"})}).catch(()=>{});</script>
 
-  <p class="muted">Toilettendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), ergänzt und bewertet von der Rate-My-Throne-Community. Angaben ohne Gewähr, Stand 21.12.2026.</p>
+  <p class="muted">Toilettendaten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL), ergänzt und bewertet von der Rate-My-Throne-Community. Angaben ohne Gewähr, Stand 22.12.2026.</p>
   <nav class="back"><a href="../">Startseite</a><a href="../karte.html">Karte</a><a href="./">Alle Städte</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></nav>
 </main>
 </body>
